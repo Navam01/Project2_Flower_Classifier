@@ -1,29 +1,20 @@
 # Project 2 - Flower Classifier
 
-## Task 4 - Prepare the Data (Split into Train/Test)
+## Task 6 - Improve the Model with Feature Scaling and Evaluation
 
 ## 📌 Objective
 
-The objective of this task is to load the Iris dataset, separate the features and target labels, and split the data into training and testing sets for machine learning.
+The objective of this task is to improve the performance of the k-Nearest Neighbors (k-NN) classifier by applying **Feature Scaling** using MinMaxScaler and evaluating the model using different performance metrics.
 
 ---
 
-## 📚 About the Iris Dataset
+## 📚 About Feature Scaling
 
-The Iris dataset is a well-known dataset used for classification tasks.
+k-NN is a distance-based algorithm. If one feature has much larger values than another, it can dominate the distance calculation.
 
-It contains **150 flower samples** from three species:
+Feature Scaling ensures that all features contribute equally to the model by converting them to a common range (0 to 1).
 
-- Setosa
-- Versicolor
-- Virginica
-
-Each flower has four measurements:
-
-- Sepal Length
-- Sepal Width
-- Petal Length
-- Petal Width
+This project uses **MinMaxScaler** from Scikit-learn.
 
 ---
 
@@ -34,42 +25,24 @@ Each flower has four measurements:
 
 ---
 
-## 📂 Features and Labels
-
-### Features (X)
-
-- Sepal Length
-- Sepal Width
-- Petal Length
-- Petal Width
-
-### Labels (y)
-
-| Label | Flower Species |
-|-------|----------------|
-| 0 | Setosa |
-| 1 | Versicolor |
-| 2 | Virginica |
-
----
-
 ## 📚 Steps Performed
 
-1. Imported the required libraries.
-2. Loaded the Iris dataset.
-3. Stored flower measurements as features (`X`).
-4. Stored flower species as target labels (`y`).
-5. Split the dataset into:
-   - 70% Training Data
-   - 30% Testing Data
-6. Displayed dataset information and a sample training record.
+1. Loaded the Iris dataset.
+2. Split the dataset into training and testing sets.
+3. Trained a k-NN classifier without feature scaling.
+4. Calculated the model accuracy.
+5. Applied MinMaxScaler to normalize the data.
+6. Trained another k-NN classifier using the scaled data.
+7. Compared the accuracy before and after scaling.
+8. Generated a Classification Report.
+9. Displayed the Confusion Matrix.
 
 ---
 
 ## ▶️ Run the Program
 
 ```bash
-python task4_prepare_data.py
+python task6_feature_scaling_evaluation.py
 ```
 
 ---
@@ -77,21 +50,37 @@ python task4_prepare_data.py
 ## 📊 Sample Output
 
 ```text
-===== Iris Dataset Information =====
-Total Samples      : 150
-Number of Features : 4
-Training Samples   : 105
-Testing Samples    : 45
+===== Before Feature Scaling =====
+Accuracy: 97.78%
+
+===== After Feature Scaling =====
+Accuracy: 100.00%
 ```
 
 ---
 
-## 📖 Explanation
+## 📖 Evaluation Metrics
 
-- The Iris dataset contains **150 flower samples**.
-- The data is divided into **105 training samples** and **45 testing samples**.
-- The training data is used to train the machine learning model.
-- The testing data is used to evaluate the model on unseen data.
+### Accuracy
+Measures the percentage of correct predictions made by the model.
+
+### Classification Report
+Provides:
+
+- Precision
+- Recall
+- F1-score
+- Support
+
+for each flower species.
+
+### Confusion Matrix
+
+Shows:
+
+- Correct classifications
+- Incorrect classifications
+- Which flower species were confused with others
 
 ---
 
@@ -101,7 +90,11 @@ Testing Samples    : 45
 Project2_Flower_Classifier/
 │
 ├── Task4_Prepare_Data/
-│   ├── task4_prepare_data.py
+│
+├── Task5_Train_kNN/
+│
+├── Task6_Feature_Scaling/
+│   ├── task6_feature_scaling_evaluation.py
 │   └── README.md
 ```
 
@@ -111,10 +104,11 @@ Project2_Flower_Classifier/
 
 After completing this task, I learned how to:
 
-- Load datasets using Scikit-learn.
-- Separate features and target labels.
-- Split data into training and testing sets.
-- Prepare data for classification models.
+- Apply Feature Scaling using MinMaxScaler.
+- Improve the performance of a k-NN classifier.
+- Evaluate a machine learning model using Accuracy.
+- Interpret a Classification Report.
+- Understand and analyze a Confusion Matrix.
 
 ---
 
