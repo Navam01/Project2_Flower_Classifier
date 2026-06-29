@@ -1,24 +1,22 @@
 # Project 2 - Flower Classifier
 
-## Task 4 - Prepare the Data (Split into Train/Test)
+## Task 5 - Train a k-Nearest Neighbors (k-NN) Classifier
 
 ## 📌 Objective
 
-The objective of this task is to load the Iris dataset, separate the features and target labels, and split the data into training and testing sets for machine learning.
+The objective of this task is to build a **k-Nearest Neighbors (k-NN)** classifier using the Iris dataset. The model predicts the species of a flower based on its measurements.
 
 ---
 
 ## 📚 About the Iris Dataset
 
-The Iris dataset is a well-known dataset used for classification tasks.
-
-It contains **150 flower samples** from three species:
+The Iris dataset contains **150 flower samples** from three species:
 
 - Setosa
 - Versicolor
 - Virginica
 
-Each flower has four measurements:
+Each sample includes four features:
 
 - Sepal Length
 - Sepal Width
@@ -34,42 +32,23 @@ Each flower has four measurements:
 
 ---
 
-## 📂 Features and Labels
-
-### Features (X)
-
-- Sepal Length
-- Sepal Width
-- Petal Length
-- Petal Width
-
-### Labels (y)
-
-| Label | Flower Species |
-|-------|----------------|
-| 0 | Setosa |
-| 1 | Versicolor |
-| 2 | Virginica |
-
----
-
 ## 📚 Steps Performed
 
 1. Imported the required libraries.
 2. Loaded the Iris dataset.
-3. Stored flower measurements as features (`X`).
-4. Stored flower species as target labels (`y`).
-5. Split the dataset into:
-   - 70% Training Data
-   - 30% Testing Data
-6. Displayed dataset information and a sample training record.
+3. Split the dataset into training (70%) and testing (30%) sets.
+4. Created a k-NN classifier with **k = 3**.
+5. Trained the classifier using the training data.
+6. Predicted the flower species for the test data.
+7. Calculated the model accuracy.
+8. Predicted the species of a new flower sample.
 
 ---
 
 ## ▶️ Run the Program
 
 ```bash
-python task4_prepare_data.py
+python task5_knn_classifier.py
 ```
 
 ---
@@ -77,21 +56,28 @@ python task4_prepare_data.py
 ## 📊 Sample Output
 
 ```text
-===== Iris Dataset Information =====
-Total Samples      : 150
-Number of Features : 4
-Training Samples   : 105
-Testing Samples    : 45
+===== Model Performance =====
+Test Accuracy: 97.78%
+
+===== New Flower Prediction =====
+Flower measurements: [5.1, 3.5, 1.4, 0.2]
+Predicted Species: setosa
 ```
 
 ---
 
-## 📖 Explanation
+## 📖 What is k-NN?
 
-- The Iris dataset contains **150 flower samples**.
-- The data is divided into **105 training samples** and **45 testing samples**.
-- The training data is used to train the machine learning model.
-- The testing data is used to evaluate the model on unseen data.
+The **k-Nearest Neighbors (k-NN)** algorithm is a supervised machine learning algorithm used for classification.
+
+It works by:
+
+1. Calculating the distance between the new sample and all training samples.
+2. Finding the **k nearest neighbors**.
+3. Selecting the most common class among those neighbors.
+4. Assigning that class to the new sample.
+
+In this task, **k = 3**, meaning the model considers the three closest neighbors before making a prediction.
 
 ---
 
@@ -103,6 +89,10 @@ Project2_Flower_Classifier/
 ├── Task4_Prepare_Data/
 │   ├── task4_prepare_data.py
 │   └── README.md
+│
+├── Task5_Train_kNN/
+│   ├── task5_knn_classifier.py
+│   └── README.md
 ```
 
 ---
@@ -111,10 +101,11 @@ Project2_Flower_Classifier/
 
 After completing this task, I learned how to:
 
-- Load datasets using Scikit-learn.
-- Separate features and target labels.
+- Load the Iris dataset.
 - Split data into training and testing sets.
-- Prepare data for classification models.
+- Train a k-Nearest Neighbors classifier.
+- Predict flower species.
+- Evaluate a classification model using accuracy.
 
 ---
 
